@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Product Details — DigiStoreX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- PAYPAL LIVE SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAcXpZKSwsG3RmBtUPcIE8nQ5scxoXEp3TUj9_uQIqCrou5RvZIYcrKt5VUOMWtcxHpqbLsvO4am37fe0&currency=USD"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0a0c10;
+      --card-bg: #12151c;
+      --accent-orange: #f59e0b;
+      --accent-hover: #d97706;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #262b36;
+      --badge-red: #ef4444;
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg-dark); color: var(--text-main); font-family: var(--font-main); line-height: 1.6; }
+
+    header {
+      background: #0f1218;
+      border-bottom: 1px solid var(--border-color);
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-wrap { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 22px; font-weight: 800; text-decoration: none; color: #fff; }
+    .logo span { color: var(--accent-orange); }
+    .back-btn { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .back-btn:hover { color: #fff; }
+
+    .landing-container { max-width: 1200px; margin: 40px auto 80px; padding: 0 20px; }
+
+    /* HERO SECTION */
+    .product-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 35px;
+      margin-bottom: 40px;
+    }
+
+    .hero-media { display: flex; flex-direction: column; gap: 15px; }
+    .main-image { width: 100%; height: 380px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border-color); }
+    .badges-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .badge { background: #1f2937; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 20px; }
+    .badge.discount { background: var(--badge-red); }
+
+    .hero-info { display: flex; flex-direction: column; }
+    .product-category { color: var(--accent-orange); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .product-title { font-size: 30px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; color: #fff; }
+    .rating-wrap { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #fbbf24; margin-bottom: 18px; }
+    .rating-wrap span { color: var(--text-muted); font-size: 13px; }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 15px;
+      background: #181d26;
+      padding: 15px 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-color);
+    }
+    .current-price { font-size: 36px; font-weight: 800; color: var(--accent-orange); }
+    .old-price { font-size: 18px; text-decoration: line-through; color: #6b7280; }
+    .save-tag { background: #065f46; color: #34d399; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+
+    .short-desc { font-size: 15px; color: #d1d5db; margin-bottom: 25px; line-height: 1.6; }
+
+    .checkout-box { background: #161b24; border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin-top: auto; }
+    .checkout-box h4 { font-size: 15px; font-weight: 700; margin-bottom: 15px; text-align: center; }
+
+    /* DETAILS TABS & SECTIONS */
+    .details-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; }
+    .content-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 30px; margin-bottom: 25px; }
+    .content-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; color: #fff; }
+
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: #d1d5db; }
+    .check-icon { color: var(--accent-orange); font-weight: 800; font-size: 16px; }
+
+    .sidebar-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 25px; margin-bottom: 20px; }
+    .sidebar-card h4 { font-size: 16px; font-weight: 800; margin-bottom: 15px; color: #fff; }
+    .guarantee-box { display: flex; gap: 15px; align-items: center; margin-bottom: 15px; }
+    .guarantee-box span { font-size: 30px; }
+
+    @media (max-width: 900px) {
+      .product-hero { grid-template-columns: 1fr; }
+      .details-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="logo">DigiStore<span>X</span></a>
+      <a href="index.html" class="back-btn">← Back to Marketplace</a>
+    </div>
+  </header>
+
+  <main class="landing-container">
+    <!-- PRODUCT HERO -->
+    <div class="product-hero">
+      <div class="hero-media">
+        <div class="badges-row">
+          <span class="badge discount" id="discountBadge">-80% OFF</span>
+          <span class="badge">Instant Digital Download</span>
+          <span class="badge">Lifetime Access</span>
+        </div>
+        <img src="" alt="Product Preview" id="productImg" class="main-image" />
+      </div>
+
+      <div class="hero-info">
+        <span class="product-category" id="productCat">CATEGORY</span>
+        <h1 class="product-title" id="productTitle">Loading Product...</h1>
+        <div class="rating-wrap">
+          ★★★★★ <span id="ratingCount">(2,450 Reviews)</span>
+        </div>
+
+        <div class="price-box">
+          <span class="current-price" id="productPrice">$0</span>
+          <span class="old-price" id="oldPrice">$0</span>
+          <span class="save-tag" id="saveTag">SAVE 80%</span>
+        </div>
+
+        <p class="short-desc" id="productDesc">
+          Complete high-grade digital package crafted for professionals and creators. Get instant download and lifetime updates.
+        </p>
+
+        <!-- INSTANT CHECKOUT WITH PAYPAL -->
+        <div class="checkout-box">
+          <h4>⚡ Instant 1-Click Secure Checkout</h4>
+          <div id="paypal-button-container"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAILS & FEATURES BREAKDOWN -->
+    <div class="details-grid">
+      <div class="main-details">
+        
+        <div class="content-card" id="targetAudienceCard">
+          <h3>🎯 Who Is This For?</h3>
+          <ul class="feature-list" id="targetAudienceList">
+            <!-- Dynamically injected -->
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>📦 What Is Included Inside</h3>
+          <ul class="feature-list" id="includedList">
+            <!-- Dynamically injected -->
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>🔥 Key Features & Benefits</h3>
+          <ul class="feature-list" id="featuresList">
+            <li><span class="check-icon">✓</span> <strong>Instant Results:</strong> Ready-to-deploy workflow without steep learning curves.</li>
+            <li><span class="check-icon">✓</span> <strong>Industry Grade:</strong> Used by top 1% agencies, editors, and digital marketers.</li>
+            <li><span class="check-icon">✓</span> <strong>Universal Compatibility:</strong> Works across Mac, Windows, and standard modern tools.</li>
+            <li><span class="check-icon">✓</span> <strong>100% Royalty Free:</strong> Use on unlimited client or personal commercial projects.</li>
+          </ul>
+        </div>
+
+        <div class="content-card">
+          <h3>❓ Frequently Asked Questions</h3>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <strong style="color:#fff;">How do I receive my product after purchase?</strong>
+              <p style="color:var(--text-muted); font-size:14px; margin-top:4px;">Immediately after completing PayPal checkout, you will receive an instant download link on screen and via email.</p>
+            </div>
+            <div>
+              <strong style="color:#fff;">Are there any recurring monthly charges?</strong>
+              <p style="color:var(--text-muted); font-size:14px; margin-top:4px;">No! This is a one-time payment with lifetime access and free updates.</p>
+            </div>
+            <div>
+              <strong style="color:#fff;">Does every purchase include a warranty?</strong>
+              <p style="color:var(--text-muted); font-size:14px; margin-top:4px;">Yes! Every product comes with an official 1-Year DigiStoreX Warranty Certificate. We take full responsibility for technical bug fixes, installation support, and updates for 365 days.</p>
+            </div>
+            <div>
+              <strong style="color:#fff;">What if I need support?</strong>
+              <p style="color:var(--text-muted); font-size:14px; margin-top:4px;">Our 24/7 digital support team is available to assist you with installation or questions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR TRUST BADGES -->
+      <div class="sidebar">
+        <div class="sidebar-card">
+          <h4>🛡️ Risk-Free Guarantee</h4>
+          <div class="guarantee-box">
+            <span>🛡️</span>
+            <div>
+              <strong style="color:#f59e0b;">Official 1-Year Commercial Warranty</strong>
+              <p style="color:var(--text-muted); font-size:13px;">Full 365 days of technical bug fixes, updates & digital warranty certificate included.</p>
+            </div>
+          </div>
+          <div class="guarantee-box">
+            <span>⚡</span>
+            <div>
+              <strong style="color:#fff;">Instant Delivery</strong>
+              <p style="color:var(--text-muted); font-size:13px;">Automated high-speed server download.</p>
+            </div>
+          </div>
+          <div class="guarantee-box">
+            <span>⭐</span>
+            <div>
+              <strong style="color:#fff;">Commercial License</strong>
+              <p style="color:var(--text-muted); font-size:13px;">Free to use for commercial projects.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // FULL PRODUCTS REPOSITORY (COVERS ALL 13 WEBSITE PRODUCTS)
+    const products = {
+      // 01 VIDEO EDITING
+      "luts-pack": {
+        title: "Cinematic LUTs & Color Grade Pro Pack (500+ Presets)",
+        category: "Video Editing",
+        price: 49,
+        oldPrice: 299,
+        discount: "-85% OFF",
+        img: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800",
+        desc: "Transform standard raw footage into cinematic Hollywood-grade visuals in one click. Includes 500+ handcrafted color presets for Premiere Pro, DaVinci Resolve, Final Cut Pro, and CapCut.",
+        rating: "(1,940 Reviews)",
+        included: [
+          "500+ .cube Cinematic LUTs (Teal & Orange, Moody Dark, Film Noir, Golden Hour, Clean Portrait)",
+          "Camera Conversion Profiles (Sony S-Log, Canon C-Log, Panasonic V-Log, RED, iPhone LOG)",
+          "Step-by-step video installation tutorial for Premiere Pro, FCPX, DaVinci, and CapCut",
+          "100% Royalty-Free Commercial Usage License for client & YouTube projects"
+        ]
+      },
+      "motion-fx": {
+        title: "Motion FX & Cinematic Sound Library (2,500+ Assets)",
+        category: "Premiere Pro / Sound FX",
+        price: 79,
+        oldPrice: 399,
+        discount: "-80% OFF",
+        img: "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=800",
+        desc: "The ultimate audio-visual toolkit for modern video editors. Packed with 2,500+ uncompressed sound effects, dynamic drag-and-drop transitions, and vintage film textures.",
+        rating: "(2,810 Reviews)",
+        included: [
+          "2,500+ Uncompressed 24-bit 96kHz Sound Effects (Whooshes, Cinematic Hits, Risers, Atmospheric Drones)",
+          "150+ Drag-and-Drop Dynamic Transitions for Premiere Pro & After Effects",
+          "4K Authentic Film Grain, Light Leaks, and VHS Distortion Overlays",
+          "Organized folder structure with instant keyword search capability"
+        ]
+      },
+      "viral-reels": {
+        title: "Viral Reels & TikTok Editing Templates (AE & CapCut)",
+        category: "Templates",
+        price: 59,
+        oldPrice: 499,
+        discount: "-90% OFF",
+        img: "https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?w=800",
+        desc: "Engineered specifically for high-retention short-form content. Includes viral Hormozi-style animated captions, attention-grabbing sound hooks, and fast-paced editing templates.",
+        rating: "(4,120 Reviews)",
+        included: [
+          "100+ Ready-to-edit After Effects & CapCut project templates",
+          "Animated word-by-word subtitle presets with glowing text effects",
+          "Viral hook sound effects and transition packs",
+          "Step-by-step tutorial on rapid batch editing for Instagram Reels & TikTok"
+        ]
+      },
+      "3d-titles": {
+        title: "3D Kinetic Typography & Motion Title Suite",
+        category: "VFX & Titles",
+        price: 39,
+        oldPrice: 249,
+        discount: "-82% OFF",
+        img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800",
+        desc: "Add eye-popping 3D kinetic titles, lower thirds, and modern kinetic animations to your videos. No 3D software required—runs natively in Premiere and After Effects.",
+        rating: "(840 Reviews)",
+        included: [
+          "75+ Fully customizable 3D kinetic title templates",
+          "Modern lower thirds, countdowns, and social media callout graphics",
+          "Customizable colors, fonts, speeds, and 3D depth sliders",
+          "Tutorial on customizing titles in 60 seconds"
+        ]
+      },
+
+      // 02 AI TOOLS
+      "ai-content-generator": {
+        title: "AI Content Generator Pro — Unlimited Copy Engine",
+        category: "AI Automation",
+        price: 179,
+        oldPrice: 897,
+        discount: "-78% OFF",
+        img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+        desc: "Automate your entire digital marketing copy. Generate sales pages, email sequences, high-converting ad copies, and SEO blog articles in seconds with advanced AI models.",
+        rating: "(3,450 Reviews)",
+        included: [
+          "Full AI Content Generator software script & web dashboard",
+          "500+ Pre-trained marketing prompt templates",
+          "Bulk generation engine for eCommerce and blogs",
+          "Complete documentation and deployment guide"
+        ]
+      },
+      "ai-chatbot-builder": {
+        title: "AI Chatbot Builder Pro — No-Code Customer Bot",
+        category: "AI Chatbots",
+        price: 189,
+        oldPrice: 799,
+        discount: "-75% OFF",
+        img: "https://images.unsplash.com/photo-1677442136019-21780efad99a?w=800",
+        desc: "Deploy intelligent 24/7 AI customer service and sales chatbots without writing a single line of code. Connects with WhatsApp, websites, and Facebook Messenger.",
+        rating: "(2,190 Reviews)",
+        included: [
+          "Complete No-Code AI Chatbot web platform",
+          "WhatsApp Cloud API & Web embed scripts",
+          "Custom knowledge base trainer for your products",
+          "Multi-lingual automated responses & appointment booking"
+        ]
+      },
+
+      // 03 COURSES
+      "digital-marketing-mastery": {
+        title: "Digital Marketing Mastery 2026 Certification",
+        category: "Masterclass",
+        price: 149,
+        oldPrice: 697,
+        discount: "-80% OFF",
+        img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+        desc: "The definitive 2026 digital marketing curriculum. Master paid meta ads, Google search campaigns, high-converting sales funnels, and organic brand building.",
+        rating: "(3,421 Reviews)",
+        included: [
+          "45+ Hours of HD video lessons from industry practitioners",
+          "Actionable agency frameworks, pitch decks, and client proposal templates",
+          "Live case studies scaling eCommerce brands past 7 figures",
+          "Official verifiable Certificate of Completion"
+        ]
+      },
+      "ai-video-masterclass": {
+        title: "AI Video Creation Masterclass — From Zero to Pro",
+        category: "Courses",
+        price: 99,
+        oldPrice: 599,
+        discount: "-85% OFF",
+        img: "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=800",
+        desc: "Learn to build, script, voiceover, and produce hyper-realistic AI videos from scratch. Perfect for YouTubers, course creators, and social media agencies.",
+        rating: "(1,105 Reviews)",
+        included: [
+          "12 In-depth video modules covering Midjourney, Runway, Kling, and ElevenLabs",
+          "Automated faceless YouTube channel blueprint",
+          "Done-for-you prompt libraries and workflows",
+          "Certificate of completion"
+        ]
+      },
+      "seo-certification": {
+        title: "SEO Certification Program & Ranking Blueprint",
+        category: "SEO",
+        price: 129,
+        oldPrice: 899,
+        discount: "-85% OFF",
+        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+        desc: "Dominate Google search results. Learn technical SEO audits, high-authority backlink outreach, programmatic SEO, and AI content optimization.",
+        rating: "(2,876 Reviews)",
+        included: [
+          "Complete SEO audit spreadsheet and technical checklist",
+          "Backlink outreach email templates with proven 40%+ reply rate",
+          "Keyword clustering and content roadmap blueprints",
+          "Lifetime access to monthly algorithm update webinars"
+        ]
+      },
+
+      // 04 DESIGN BUNDLES
+      "design-bundle": {
+        title: "Design Everything Bundle — 100,000+ Graphic Assets",
+        category: "Graphic Suite",
+        price: 199,
+        oldPrice: 1299,
+        discount: "-85% OFF",
+        img: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=800",
+        desc: "The largest graphic design collection online. Over 100,000 premium vector graphics, 3D elements, typography fonts, social media templates, and mockups.",
+        rating: "(5,890 Reviews)",
+        included: [
+          "100,000+ Vectors, Illustrations, and High-Resolution Textures",
+          "5,000+ Customizable Canva and Figma social media templates",
+          "500+ Premium Commercial Display & Sans-Serif Fonts",
+          "High-res apparel, device, and packaging mockups"
+        ]
+      },
+      "brand-identity": {
+        title: "Complete Brand Identity Kit — Logos, Fonts & Palettes",
+        category: "Branding",
+        price: 199,
+        oldPrice: 1199,
+        discount: "-83% OFF",
+        img: "https://images.unsplash.com/photo-1600132806370-bf17e65e942f?w=800",
+        desc: "Launch your next brand in 24 hours. Includes professional logo suites, brand guideline decks, typography pairings, and stationery mockups.",
+        rating: "(3,210 Reviews)",
+        included: [
+          "50+ Complete brand identity systems with logo variations",
+          "Brand style guide guidelines template (Illustrator & Figma)",
+          "Business card, letterhead, and invoice templates",
+          "Full commercial transfer license"
+        ]
+      },
+
+      
+      
+      // 06 SOFTWARE TOOLS & SAAS SCRIPTS
+      "leadgen-pro": {
+        title: "LeadGen Pro — Automated B2B Lead Scraper & Cold Outreach Engine",
+        category: "B2B Software • Python & GUI",
+        price: 99,
+        oldPrice: 499,
+        discount: "-80% OFF",
+        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+        desc: "Extract thousands of targeted, verified business leads (Emails, Phone Numbers, Social Profiles, Decision Maker names) from Google Maps and LinkedIn in minutes. Features built-in email verification and automated CSV/Excel export. Includes full unencrypted Python source code and ready-to-run desktop executable for Windows & Mac.",
+
+        targetAudience: [
+          "<strong>Digital Marketing & SEO Agencies:</strong> Extract thousands of verified local business leads (dentists, realtors, contractors) to pitch high-ticket services.",
+          "<strong>Freelancers & Solopreneurs:</strong> Find direct emails and phone numbers of decision-makers to land clients without paying $200/month for Apollo or ZoomInfo.",
+          "<strong>B2B Sales Teams & Cold Emailers:</strong> Scale automated outbound campaigns with built-in SMTP email deliverability validation.",
+          "<strong>Business Brokers & Consultants:</strong> Source targeted proprietary client contact lists on complete autopilot."
+        ],
+        rating: "(1,420 Reviews)",
+        included: [
+          "Full Python source code + Windows/macOS 1-click executable",
+          "Automated Google Maps, LinkedIn & directory scraper bots",
+          "Built-in MX record and SMTP email deliverability verification",
+          "Lifetime commercial license with unlimited scraping exports"
+        ]
+      },
+            "xenon-os": {
+        title: "XENON OS — Ultra-Fast Custom ROM & Performance Engine",
+        category: "Android OS • Performance Tuning",
+        price: 79,
+        oldPrice: 399,
+        discount: "-80% OFF",
+        img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800",
+        desc: "Transform any Android smartphone into an ultra-fast, bloatware-free gaming and performance beast. Features zero thermal throttling, CPU/GPU 120 FPS kernel profiles, 50% lower RAM consumption, and our proprietary 1-Click Desktop Flasher utility for Windows and Mac. Includes full kernel source tree and universal GSI builds.",
+        targetAudience: [
+          "<strong>Mobile Gamers (BGMI, COD, Genshin):</strong> Unlock sustained 90/120 FPS with custom performance governor profiles and zero overheating.",
+          "<strong>Power Users & Android Enthusiasts:</strong> Complete root control, custom recovery compatibility (TWRP/OrangeFox), and zero OEM tracking or bloatware.",
+          "<strong>Budget & Older Phone Owners:</strong> Revive sluggish smartphones by freeing up 3GB+ RAM and doubling battery standby time.",
+          "<strong>Mobile Repair & Refurbishing Shops:</strong> High-margin customization service to flash and optimize client devices instantly."
+        ],
+        rating: "(1,650 Reviews)",
+        included: [
+          "Universal XENON GSI build & kernel images (Android 14/15 based)",
+          "1-Click Desktop Flasher software for Windows & macOS (No coding needed)",
+          "Pre-rooted Magisk/KernelSU integration & unbrick recovery tools",
+          "DigiStoreX Official 1-Year Commercial Warranty (365 days bootloop & tech support)"
+        ]
+      },
+      "autoreels-ai": {
+        title: "AutoReels AI — Faceless Video Generator & Social Media Auto-Poster",
+        category: "AI Software • Auto-Posting",
+        price: 149,
+        oldPrice: 699,
+        discount: "-78% OFF",
+        img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+        desc: "Build an automated faceless video empire on autopilot. AutoReels AI generates viral scripts using GPT/Claude, synthesizes hyper-realistic human voiceovers via ElevenLabs, pairs 4K background footage, burns kinetic animated subtitles, and automatically schedules the output directly to TikTok, Instagram Reels, and YouTube Shorts daily.",
+
+        targetAudience: [
+          "<strong>Faceless Channel Builders:</strong> Build high-earning viral cash-cow channels on YouTube Shorts, TikTok, and Instagram without showing your face.",
+          "<strong>Affiliate Marketers:</strong> Mass-produce 30+ short-form product review videos daily to generate passive commission sales.",
+          "<strong>Social Media Agencies:</strong> Automate script writing, realistic ElevenLabs voiceovers, 4K b-roll matching, and daily multi-platform scheduling for clients.",
+          "<strong>Busy Founders & Solopreneurs:</strong> Maintain constant daily social media presence and traffic while saving 20+ hours of manual editing each week."
+        ],
+        rating: "(2,890 Reviews)",
+        included: [
+          "Complete automated video production engine (Node.js & Python)",
+          "Direct API integration for ElevenLabs, OpenAI, Pexels, and FFmpeg",
+          "Automated TikTok, Instagram Graph API & YouTube Shorts scheduler",
+          "100+ proven high-retention video templates and subtitle styles"
+        ]
+      },
+      "saas-launchpad": {
+        title: "SaaS LaunchPad — Full-Stack Next.js 14 Boilerplate (Auth + PayPal + UI)",
+        category: "Developer Suite • Next.js 14",
+        price: 199,
+        oldPrice: 999,
+        discount: "-80% OFF",
+        img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800",
+        desc: "Skip weeks of repetitive setup and ship your profitable SaaS in days. Built with modern Next.js 14 App Router, Tailwind CSS, TypeScript, Supabase / PostgreSQL auth, pre-built PayPal & Stripe subscription billing, user profile settings, and ready-made AI API integration endpoints.",
+
+        targetAudience: [
+          "<strong>Web Developers & Software Engineers:</strong> Skip 200+ hours of repetitive setup with a battle-tested Next.js 14 codebase pre-configured for PayPal and Stripe billing.",
+          "<strong>Indie Hackers & Tech Founders:</strong> Build, launch, and monetize a micro-SaaS startup in a single weekend instead of several months.",
+          "<strong>Freelance Coders & Consultants:</strong> Deliver production-grade client portals and SaaS MVPs rapidly at premium commercial rates.",
+          "<strong>Full-Stack Developers:</strong> Leverage ready-made authentication (Supabase / Google OAuth), database schemas, and 40+ dark-mode Shadcn UI components."
+        ],
+        rating: "(3,110 Reviews)",
+        included: [
+          "Production-ready Next.js 14 TypeScript repository",
+          "Dual PayPal & Stripe subscription checkout flows pre-configured",
+          "Complete authentication system (Email/Password, Google OAuth, Magic Links)",
+          "Beautiful responsive dark-mode UI with 40+ Shadcn UI components"
+        ]
+      },
+      "seo-autoblog": {
+        title: "SEO AutoBlog Engine — Programmatic AI Content Publisher",
+        category: "Automation • WordPress Plugin",
+        price: 129,
+        oldPrice: 599,
+        discount: "-78% OFF",
+        img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+        desc: "Dominate Google search rankings on programmatic scale. SEO AutoBlog Engine automatically researches long-tail keywords, generates 2,000+ word SEO-optimized articles with tables, FAQs, and schema markup, fetches royalty-free HD header images, and auto-publishes to your WordPress or Webflow site on a custom drip schedule.",
+
+        targetAudience: [
+          "<strong>Affiliate Marketers & Niche Site Owners:</strong> Programmatically publish 100+ keyword-targeted ranking articles every day to capture massive search traffic.",
+          "<strong>SEO Agencies:</strong> Automate comprehensive content pipelines with structured headings, FAQ schema markup, and royalty-free HD imagery.",
+          "<strong>WordPress & Webflow Site Builders:</strong> Drip-feed high-authority informational articles on custom schedules to dominate search engine results."
+        ],
+        rating: "(1,870 Reviews)",
+        included: [
+          "WordPress Plugin (.zip) + Standalone Python API publisher",
+          "Automated keyword clustering and internal linking algorithm",
+          "Auto-generated FAQ schema markup for Google Rich Snippets",
+          "Lifetime license with free monthly prompt engine updates"
+        ]
+      },
+
+      // 05 MARKETING SUITES
+      "pro-marketing-suite": {
+        title: "Pro Marketing Suite — Complete Automation Platform",
+        category: "All-in-One Suite",
+        price: 249,
+        oldPrice: 999,
+        discount: "-75% OFF",
+        img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+        desc: "The premier all-in-one suite for scaling digital businesses. Combines email autoresponders, funnel templates, analytics trackers, and lead-gen systems.",
+        rating: "(2,847 Reviews)",
+        included: [
+          "Complete marketing software suite and scripts",
+          "High-converting sales funnel templates",
+          "Automated email marketing sequences (30 days)",
+          "VIP priority support & lifetime updates"
+        ]
+      },
+      "seo-toolkit": {
+        title: "SEO Supercharger Toolkit — Backlinks & Ranking Engine",
+        category: "SEO Software",
+        price: 229,
+        oldPrice: 749,
+        discount: "-70% OFF",
+        img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+        desc: "Automated ranking software and backlink intelligence toolkit. Monitor keywords, analyze competitors, and detect broken links effortlessly.",
+        rating: "(1,520 Reviews)",
+        included: [
+          "Keyword rank tracking and reporting scripts",
+          "Competitor backlink gap analysis templates",
+          "Automated on-page SEO checker",
+          "White-label client reporting dashboard"
+        ]
+      }
+    };
+
+    // GET URL PARAMETER (e.g. product.html?id=luts-pack)
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+    const prod = products[productId] || products["luts-pack"]; // Fallback to first product if not found
+
+    // RENDER PRODUCT CONTENT DYNAMICALLY
+    document.getElementById('pageTitle').innerText = prod.title + ' — DigiStoreX';
+    document.getElementById('productTitle').innerText = prod.title;
+    document.getElementById('productCat').innerText = prod.category;
+    document.getElementById('productPrice').innerText = '$' + prod.price;
+    document.getElementById('oldPrice').innerText = '$' + prod.oldPrice;
+    document.getElementById('discountBadge').innerText = prod.discount || '-80% OFF';
+    document.getElementById('saveTag').innerText = 'SAVE OVER ' + (prod.discount || '80%');
+    document.getElementById('productImg').src = prod.img;
+    document.getElementById('productDesc').innerText = prod.desc;
+    document.getElementById('ratingCount').innerText = prod.rating;
+
+    // Render Included List
+    if(prod.included) {
+      const listEl = document.getElementById('includedList');
+      listEl.innerHTML = '';
+      prod.included.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="check-icon">✓</span> ${item}`;
+        listEl.appendChild(li);
+      });
+    }
+
+    
+    // Render Target Audience List ("Who Is This For?")
+    const audienceEl = document.getElementById('targetAudienceList');
+    if (prod.targetAudience && audienceEl) {
+      audienceEl.innerHTML = '';
+      prod.targetAudience.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = item;
+        audienceEl.appendChild(li);
+      });
+      document.getElementById('targetAudienceCard').style.display = 'block';
+    } else if (audienceEl) {
+      // General fallback audience for video and design assets
+      audienceEl.innerHTML = '<li><strong>Content Creators & Editors:</strong> Designed for modern video editors, YouTubers, and digital agencies seeking professional-grade commercial assets.</li><li><strong>Commercial Projects:</strong> 100% Royalty-free license included for both personal and client commercial monetization.</li>';
+    }
+
+    // RENDER LIVE PAYPAL BUTTON FOR THIS PRODUCT
+    if (window.paypal) {
+      paypal.Buttons({
+        style: {
+          layout: 'vertical',
+          color: 'gold',
+          shape: 'rect',
+          label: 'buynow'
+        },
+        createOrder: function(data, actions) {
+          return actions.order.create({
+            purchase_units: [{
+              amount: {
+                value: prod.price.toString()
+              },
+              description: 'DigiStoreX: ' + prod.title
+            }]
+          });
+        },
+        onApprove: function(data, actions) {
+          return actions.order.capture().then(function(details) {
+            const orderId = (details && details.id) ? details.id : ('DGX-' + Date.now().toString(36).toUpperCase());
+            const goSuccess = function() {
+              window.location.href = 'success.html?id=' + encodeURIComponent(productId || 'luts-pack') + '&name=' + encodeURIComponent(prod.title) + '&order_id=' + encodeURIComponent(orderId) + '&amount=' + encodeURIComponent(prod.price);
+            };
+            if (window.DigiStoreTracker) {
+              window.DigiStoreTracker.trackSale({
+                orderId: orderId,
+                productId: productId || 'luts-pack',
+                productName: prod.title,
+                amount: prod.price,
+                paymentMethod: 'PayPal'
+              }).finally(goSuccess);
+            } else {
+              goSuccess();
+            }
+          });
+        },
+        onError: function(err) {
+          console.error('PayPal Checkout Error:', err);
+          alert('Payment could not be completed. Please try again.');
+        }
+      }).render('#paypal-button-container');
+    }
+  </script>
+  <script src="tracker.js"></script>
+</body>
+</html>
