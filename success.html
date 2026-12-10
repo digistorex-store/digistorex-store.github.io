@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Confirmed — Access Your Digital Assets | DigiStoreX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0c10;
+      --card-bg: #12151c;
+      --accent-orange: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-green: #10b981;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #262b36;
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #0f1218;
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 24px;
+    }
+    .nav-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #fff;
+    }
+    .logo span { color: var(--accent-orange); }
+
+    .main-container {
+      max-width: 900px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .success-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .check-icon {
+      width: 76px;
+      height: 76px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 2px solid var(--accent-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: var(--accent-green);
+      font-size: 36px;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .subtext {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 30px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .order-status-banner {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-green);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 35px;
+    }
+
+    /* DOWNLOAD MODULES GRID */
+    .modules-title {
+      font-size: 20px;
+      font-weight: 800;
+      text-align: left;
+      margin-bottom: 16px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .modules-title span {
+      background: var(--accent-orange);
+      color: #000;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 35px;
+      text-align: left;
+    }
+
+    .module-card {
+      background: #090b0f;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+    .module-card:hover {
+      border-color: var(--accent-orange);
+      transform: translateY(-3px);
+    }
+
+    .module-badge {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .module-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .module-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .btn-download-module {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent-orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-download-module:hover {
+      background: var(--accent-hover);
+    }
+
+    .master-download-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(18, 21, 28, 1) 100%);
+      border: 2px solid var(--accent-orange);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 35px;
+      text-align: center;
+    }
+    .master-download-box h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .master-download-box p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+    .btn-master-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent-orange);
+      color: #000;
+      font-weight: 800;
+      font-size: 17px;
+      padding: 16px 36px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-master-download:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .instructions-box {
+      background: #090b0f;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: left;
+      margin-bottom: 30px;
+    }
+    .instructions-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .instructions-box ul {
+      list-style: none;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .instructions-box li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .instructions-box li::before {
+      content: "✓";
+      color: var(--accent-green);
+      font-weight: bold;
+    }
+
+    .support-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #25D366;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .whatsapp-btn:hover { opacity: 0.9; }
+
+    .back-store-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    .back-store-btn:hover { color: #fff; border-color: #fff; }
+
+    /* WARRANTY CERTIFICATE STYLING */
+    .warranty-certificate-card {
+      background: linear-gradient(145deg, #0d1117 0%, #161b22 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 18px;
+      padding: 35px 30px;
+      margin: 40px 0 30px;
+      text-align: left;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(245, 158, 11, 0.15);
+      overflow: hidden;
+    }
+    .warranty-certificate-card::before {
+      content: "OFFICIAL WARRANTY";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-25deg);
+      font-size: 55px;
+      font-weight: 900;
+      color: rgba(245, 158, 11, 0.03);
+      pointer-events: none;
+      white-space: nowrap;
+      letter-spacing: 6px;
+    }
+    .warranty-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid #262b36;
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+    }
+    .warranty-header-left h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .warranty-header-left p {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .warranty-badge-pill {
+      background: #f59e0b;
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .warranty-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      background: #090b0f;
+      border: 1px solid #262b36;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 25px;
+    }
+    .warranty-meta-item small {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .warranty-meta-item strong {
+      font-size: 14px;
+      color: #fff;
+    }
+    .warranty-section-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f59e0b;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .warranty-steps-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+    .warranty-step-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid #1f242d;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .warranty-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .warranty-step-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .warranty-step-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .warranty-terms-box {
+      background: rgba(239, 68, 68, 0.05);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 25px;
+    }
+    .warranty-terms-box h4 {
+      color: #f87171;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .warranty-terms-box p {
+      font-size: 12.5px;
+      color: #d1d5db;
+      line-height: 1.5;
+      margin-bottom: 8px;
+    }
+    .warranty-terms-box ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 8px;
+    }
+    .warranty-terms-box li {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .warranty-terms-box li strong {
+      color: #f3f4f6;
+    }
+    .warranty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid #262b36;
+    }
+    .btn-print-certificate {
+      background: transparent;
+      border: 1px solid #f59e0b;
+      color: #f59e0b;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-print-certificate:hover {
+      background: #f59e0b;
+      color: #000;
+    }
+    .warranty-desk-email {
+      color: #9ca3af;
+      font-size: 13px;
+      margin-left: auto;
+    }
+    .warranty-desk-email a {
+      color: #f59e0b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    @media print {
+      header, footer, .support-bar, .master-download-box, .modules-title, .modules-grid, .instructions-box, .order-status-banner, .check-icon, h1, .subtext, .btn-print-certificate {
+        display: none !important;
+      }
+      body { background: #fff !important; color: #000 !important; }
+      .main-container, .success-card { max-width: 100% !important; margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; }
+      .warranty-certificate-card {
+        border: 2px solid #000 !important;
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+      }
+      .warranty-certificate-card h2, .warranty-certificate-card h4, .warranty-certificate-card strong { color: #000 !important; }
+      .warranty-certificate-card p, .warranty-certificate-card span, .warranty-certificate-card small, .warranty-certificate-card li { color: #333 !important; }
+      .warranty-meta-grid, .warranty-step-item, .warranty-terms-box { background: #f9fafb !important; border-color: #ccc !important; }
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="logo">DigiStore<span>X</span></a>
+      <a href="index.html" class="back-store-btn">← Back to Store</a>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="success-card">
+      <div class="check-icon">✓</div>
+      <h1>Payment Confirmed!</h1>
+      <p class="subtext">Thank you for your purchase. Your digital package has been verified and instant lifetime download access has been unlocked below.</p>
+
+      <div class="order-status-banner">
+        <span>🛡️</span> PayPal Verified Transaction • Commercial Resell License Included
+      </div>
+
+      <!-- MASTER ONE-CLICK DOWNLOAD -->
+      <div class="master-download-box">
+        <h2 id="orderHeaderTitle">DigiStoreX Complete Master Creator Suite</h2>
+        <p>Instant Google Drive access to all high-resolution project files, 4K video reels, LUTs, and prompt archives.</p>
+        <a id="masterDownloadBtn" href="https://drive.google.com" target="_blank" class="btn-master-download">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          One-Click Instant Download (Google Drive)
+        </a>
+      </div>
+
+      <!-- INDIVIDUAL MODULES -->
+      <div class="modules-title">
+        <span>INCLUDED</span> Download Individual Module Packs
+      </div>
+
+      <div class="modules-grid">
+        <!-- Module 1 -->
+        <div class="module-card">
+          <div>
+            <div class="module-badge">MODULE 01 • AI VAULT</div>
+            <h3>10,000+ AI Prompts Master Vault</h3>
+            <p>10,850+ structured prompts for Marketing, Copywriting, Coding, E-commerce, SEO, and Midjourney 4K images.</p>
+          </div>
+          <a href="https://drive.google.com" target="_blank" class="btn-download-module">
+            Download Prompts Vault (.zip)
+          </a>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="module-card">
+          <div>
+            <div class="module-badge">MODULE 02 • VIDEO ASSETS</div>
+            <h3>Faceless Viral Reels Library (4K)</h3>
+            <p>250+ vertical 9:16 aesthetic clips covering Luxury, Cyberpunk, Motivation, and Nature for TikTok & Reels.</p>
+          </div>
+          <a href="https://drive.google.com" target="_blank" class="btn-download-module">
+            Download Reels Pack (.zip)
+          </a>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="module-card">
+          <div>
+            <div class="module-badge">MODULE 03 • SOUND & COLOR</div>
+            <h3>Cinematic LUTs & 500+ SFX Studio</h3>
+            <p>50+ .cube 3D LUTs (Teal & Orange, Vintage Film) + 500+ lossless WAV sound effects (Whooshes, Hits, Risers).</p>
+          </div>
+          <a href="https://drive.google.com" target="_blank" class="btn-download-module">
+            Download LUTs & SFX (.zip)
+          </a>
+        </div>
+      </div>
+
+      <!-- INSTRUCTIONS -->
+      <div class="instructions-box">
+        <h3>How to get the most out of your files:</h3>
+        <ul>
+          <li>Click any of the golden download buttons to access the secure Google Drive cloud folder.</li>
+          <li>Right-click and select "Make a copy" to save the assets directly to your personal Drive.</li>
+          <li>LUT files (.cube) can be directly imported into Adobe Premiere, DaVinci Resolve, Final Cut Pro, or CapCut.</li>
+          <li>All audio sound effects are delivered in pristine 24-bit/48kHz WAV and 320kbps MP3.</li>
+          <li>Commercial usage license documentation is included in each folder root.</li>
+        </ul>
+      </div>
+
+      <!-- OFFICIAL 1-YEAR DIGITAL WARRANTY CERTIFICATE -->
+      <div class="warranty-certificate-card" id="warrantyCard">
+        <div class="warranty-header">
+          <div class="warranty-header-left">
+            <h2>
+              <span>🛡️</span> Official 1-Year Digital Warranty Certificate
+            </h2>
+            <p>DigiStoreX Verified Guarantee & Lifetime Commercial Technical Protection</p>
+          </div>
+          <div class="warranty-badge-pill">
+            <span>✓</span> 365 DAYS ACTIVE COVERAGE
+          </div>
+        </div>
+
+        <!-- HERO PRODUCT ROW INSIDE WARRANTY CARD -->
+        <div style="display:flex; gap:22px; align-items:center; background:#090b0f; border:1px solid #262b36; border-radius:14px; padding:20px; margin-bottom:25px; flex-wrap:wrap;">
+          <img id="warrantyProductImg" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=80" alt="Product Preview" style="width:130px; height:170px; object-fit:cover; border-radius:10px; border:2px solid #f59e0b; box-shadow:0 8px 20px rgba(245,158,11,0.25);" />
+          <div style="flex:1; min-width:260px;">
+            <div style="font-size:11px; font-weight:800; color:#f59e0b; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Covered Product & Software</div>
+            <h3 id="warrantyProductName" style="font-size:20px; font-weight:800; color:#fff; margin-bottom:12px;">AutoReels AI — Faceless Video Generator</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:10px;">
+              <div style="background:rgba(255,255,255,0.02); border:1px solid #1f242d; border-radius:8px; padding:8px 12px;">
+                <small style="font-size:10px; color:#9ca3af; text-transform:uppercase; display:block; margin-bottom:2px;">Date of Purchase</small>
+                <strong id="warrantyIssueDate" style="color:#fff; font-size:13px;">November 3, 2026</strong>
+              </div>
+              <div style="background:rgba(255,255,255,0.02); border:1px solid #1f242d; border-radius:8px; padding:8px 12px;">
+                <small style="font-size:10px; color:#9ca3af; text-transform:uppercase; display:block; margin-bottom:2px;">Warranty Valid Until</small>
+                <strong id="warrantyExpiryDate" style="color:var(--accent-orange); font-size:13px;">November 3, 2027 (1 Year)</strong>
+              </div>
+              <div style="background:rgba(255,255,255,0.02); border:1px solid #1f242d; border-radius:8px; padding:8px 12px;">
+                <small style="font-size:10px; color:#9ca3af; text-transform:uppercase; display:block; margin-bottom:2px;">Certificate Serial ID</small>
+                <strong id="warrantySerialId" style="font-family:monospace; color:#10b981; font-size:13px;">DGX-WRN-2026-8849</strong>
+              </div>
+              <div style="background:rgba(255,255,255,0.02); border:1px solid #1f242d; border-radius:8px; padding:8px 12px;">
+                <small style="font-size:10px; color:#9ca3af; text-transform:uppercase; display:block; margin-bottom:2px;">Downloaded File Name</small>
+                <strong id="warrantyFileName" style="color:#fff; font-size:13px;">AutoReels-AI-v2.4-Full.zip</strong>
+              </div>
+              <div style="background:rgba(255,255,255,0.02); border:1px solid #1f242d; border-radius:8px; padding:8px 12px;">
+                <small style="font-size:10px; color:#9ca3af; text-transform:uppercase; display:block; margin-bottom:2px;">Software Version</small>
+                <strong id="warrantyVersion" style="color:#f59e0b; font-size:13px;">v2.4 (Lifetime License)</strong>
+              </div>
+              <div style="background:rgba(255,255,255,0.02); border:1px solid #1f242d; border-radius:8px; padding:8px 12px;">
+                <small style="font-size:10px; color:#9ca3af; text-transform:uppercase; display:block; margin-bottom:2px;">Support WhatsApp</small>
+                <strong style="color:#10b981; font-size:13px;">+91 8928084511</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="warranty-section-title">
+          <span>🛠️</span> How to Claim Warranty & Technical Support (Step-by-Step Procedure)
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:15px;">
+          If you ever experience any installation issue, runtime error, or unexpected bug with your purchased software, follow these exact 4 steps:
+        </p>
+
+        <div class="warranty-steps-list">
+          <div class="warranty-step-item">
+            <div class="warranty-step-num">1</div>
+            <div class="warranty-step-text">
+              <h4>Uninstall & Clean Re-installation Check</h4>
+              <p>Before submitting a ticket, completely uninstall or delete the software folder from your device, restart your system, and re-extract the fresh original package downloaded from your DigiStoreX link.</p>
+            </div>
+          </div>
+
+          <div class="warranty-step-item">
+            <div class="warranty-step-num">2</div>
+            <div class="warranty-step-text">
+              <h4>Provide 3 Required Verification Items</h4>
+              <p>If the error persists, gather and send our technical support team these 3 items:
+                <br>• 📄 <strong>This Warranty Card / Certificate</strong> (so our team can verify your purchase date & validity)
+                <br>• 📁 <strong>Downloaded File Name & Software Version</strong> (AutoReels-AI-v2.4-Full.zip)
+                <br>• 📸 <strong>Screenshots or Screen Recording</strong> + detailed written explanation of the issue.
+              </p>
+            </div>
+          </div>
+
+          <div class="warranty-step-item">
+            <div class="warranty-step-num">3</div>
+            <div class="warranty-step-text">
+              <h4>Submit via Direct WhatsApp or Email Support</h4>
+              <p>Send all 3 verification items directly to our team via <strong>WhatsApp (+91 8928084511)</strong> for instant response, or email <strong>boyg37558@gmail.com</strong>.</p>
+            </div>
+          </div>
+
+          <div class="warranty-step-item">
+            <div class="warranty-step-num">4</div>
+            <div class="warranty-step-text">
+              <h4>100% Free Verification & Bug Resolution Guarantee</h4>
+              <p>Our engineering team verifies your purchase date and warranty card. Within 1 year, all genuine software bugs, compatibility patches, and crash fixes are solved <strong>100% FREE</strong> at $0 extra charge.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TERMS & TAMPER PROTECTION CLAUSE -->
+        <div class="warranty-terms-box">
+          <h4>⚠️ Important Warranty Terms & Code Tampering Protection Policy</h4>
+          <p>
+            Our 1-year warranty covers all official software packages, natural bug patches, and standard environment setups. Please read our fair-use protection policy carefully:
+          </p>
+          <ul>
+            <li>
+              <span>🔒</span>
+              <div>
+                <strong>Tampering / Code Alteration Notice:</strong> The free 1-year warranty strictly applies to unmodified factory files. If the user or a third party manually alters source scripts, modifies internal codebase structures, deletes core system files, or customizes the code and encounters errors, the free warranty becomes VOID for that breakdown.
+              </div>
+            </li>
+            <li>
+              <span>⚙️</span>
+              <div>
+                <strong>Developer Repair Service Policy (50% Advance Deposit):</strong> If you broke or modified your code and request our engineering team to inspect, fix, or rebuild your customized software, a developer repair fee applies (standard diagnostic fee, e.g. ₹4,000 / $50 depending on project complexity):
+                <br>• <strong>50% Advance Deposit:</strong> You must deposit 50% upfront before developer debugging begins.
+                <br>• <strong>50% Balance on Delivery:</strong> The remaining 50% is paid after your product is fully repaired, tested, and delivered back to you in working condition.
+                <br>• <strong>Option to Decline:</strong> If you decline the repair fee, your original unmodified factory package will simply be re-sent to you at zero charge.
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="warranty-actions">
+          <button type="button" class="btn-print-certificate" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print / Save Warranty Card (PDF)
+          </button>
+          <div class="warranty-desk-email">
+            Priority Warranty Desk: <a href="mailto:boyg37558@gmail.com">boyg37558@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUPPORT -->
+      <div class="support-bar">
+        <a href="https://wa.me/918928084511?text=Hi%20DigiStoreX%20Support,%20I%20just%20purchased%20a%20product%20and%20need%20help" target="_blank" class="whatsapp-btn">
+          💬 Need Help? Instant WhatsApp Support (+91 8928084511)
+        </a>
+        <a href="index.html" class="back-store-btn">Continue Shopping</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 DigiStoreX — Instant Digital Downloads & Premium Tools. All rights reserved.
+  </footer>
+
+  <script>
+    // Handle URL parameters for dynamic product titles
+    const params = new URLSearchParams(window.location.search);
+    const prodId = params.get('id');
+    const prodName = params.get('name');
+
+    let displayTitle = 'DigiStoreX Complete Master Creator Suite';
+    if (prodName) {
+      displayTitle = decodeURIComponent(prodName);
+    } else if (prodId) {
+      displayTitle = prodId.replace(/-/g, ' ').toUpperCase();
+    }
+    document.getElementById('orderHeaderTitle').textContent = displayTitle + ' — Instant Access';
+
+    // Warranty Card Dynamic Details
+    const warrantyProductEl = document.getElementById('warrantyProductName');
+    if (warrantyProductEl) {
+      warrantyProductEl.textContent = displayTitle;
+    }
+
+    // Dynamic Issue Date & 1-Year Expiration Date
+    const today = new Date();
+    const issueDateStr = today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const expiryDate = new Date();
+    expiryDate.setDate(today.getDate() + 365);
+    const expiryDateStr = expiryDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    const issueDateEl = document.getElementById('warrantyIssueDate');
+    const expiryDateEl = document.getElementById('warrantyExpiryDate');
+    if (issueDateEl) issueDateEl.textContent = issueDateStr;
+    if (expiryDateEl) expiryDateEl.textContent = expiryDateStr;
+
+    // Unique Serial ID
+    const randomSeed = Math.random().toString(36).substring(2, 7).toUpperCase();
+    const serialEl = document.getElementById('warrantySerialId');
+    if (serialEl) serialEl.textContent = 'DGX-WRN-' + today.getFullYear() + '-' + randomSeed;
+  </script>
+  <script src="tracker.js"></script>
+</body>
+</html>
